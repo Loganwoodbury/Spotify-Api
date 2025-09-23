@@ -1,0 +1,15 @@
+import requests
+
+def getDadJoke():
+    url = "https://icanhazdadjoke.com"
+    headers = {
+        "Accept": "application/json"
+    }
+
+    try:
+        response = requests.get(url, headers = headers)
+        response.raise_for_status()
+        joke_data = response.json()
+        print(joke_data)
+    except requests.RequestException as e:
+        print("error getting joke" + e)
